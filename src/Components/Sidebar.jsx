@@ -1,5 +1,5 @@
 import { NavLink } from 'react-router-dom';
-import { FaChartPie, FaHistory, FaFileExport, FaReddit } from 'react-icons/fa';
+import { FaDatabase, FaCog, FaBrain, FaChartLine } from 'react-icons/fa';
 
 export default function Sidebar({ darkMode = false }) {
   return (
@@ -42,10 +42,10 @@ export default function Sidebar({ darkMode = false }) {
       </div>
       {/* Navigation */}
       <ul className="nav flex-column w-100">
-        <SidebarItem to="/" icon={<FaChartPie />} label="Analyze" darkMode={darkMode} />
-        <SidebarItem to="/history" icon={<FaHistory />} label="History" darkMode={darkMode} />
-        <SidebarItem to="/export" icon={<FaFileExport />} label="Export" darkMode={darkMode} />
-        <SidebarItem to="/reddit" icon={<FaReddit />} label="Reddit" darkMode={darkMode} />
+        <SidebarItem to="/datasets" icon={<FaDatabase />} label="Datasets" darkMode={darkMode} />
+        <SidebarItem to="/preprocessing" icon={<FaCog />} label="Preprocessing" darkMode={darkMode} />
+        <SidebarItem to="/training" icon={<FaBrain />} label="Model Training" darkMode={darkMode} />
+        <SidebarItem to="/prediction" icon={<FaChartLine />} label="Prediction" darkMode={darkMode} />
       </ul>
     </div>
   );

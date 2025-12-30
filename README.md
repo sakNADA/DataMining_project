@@ -1,70 +1,222 @@
-# Getting Started with Create React App
+# Data Mining Project: Sentiment Analysis with NLP
 
-This project was bootstrapped with [Create React App](https://github.com/facebook/create-react-app).
+## 📋 Projet de Data Mining - Analyse de Sentiment dans les Tweets
 
-## Available Scripts
+Ce projet implémente un pipeline complet d'analyse de sentiment avec un accent particulier sur les étapes de prétraitement et de préparation des données.
 
-In the project directory, you can run:
+## 🎯 Objectifs du Projet
 
-### `npm start`
+- **Pipeline de prétraitement NLP complet** : nettoyage, tokenisation, lemmatisation, stopwords, TF-IDF
+- **Modèles de Machine Learning** : Logistic Regression, Naive Bayes, SVM
+- **Évaluation des performances** : Accuracy, Precision, Recall, F1-Score
+- **Visualisation du preprocessing** : avant/après transformation
+- **Interface utilisateur moderne** : Design responsive avec support du mode sombre
 
-Runs the app in the development mode.\
-Open [http://localhost:3000](http://localhost:3000) to view it in your browser.
+## 🛠️ Technologies Utilisées
 
-The page will reload when you make changes.\
-You may also see any lint errors in the console.
+### Backend
+- **Flask** : API REST
+- **SQLite** : Base de données locale
+- **scikit-learn** : Modèles ML (Logistic Regression, Naive Bayes, SVM)
+- **NLTK** : Prétraitement NLP (tokenisation, lemmatisation, stopwords)
+- **pandas** : Manipulation de données
+- **numpy** : Calculs numériques
 
-### `npm test`
+### Frontend
+- **React** : Interface utilisateur
+- **React Bootstrap** : Composants UI
+- **Recharts** : Visualisations
+- **React Icons** : Icônes
+- **React Toastify** : Notifications
 
-Launches the test runner in the interactive watch mode.\
-See the section about [running tests](https://facebook.github.io/create-react-app/docs/running-tests) for more information.
+## 📦 Installation
 
-### `npm run build`
+### 1. Backend
 
-Builds the app for production to the `build` folder.\
-It correctly bundles React in production mode and optimizes the build for the best performance.
+```bash
+cd backend
+python -m venv venv
+.\venv\Scripts\Activate.ps1  # Windows PowerShell
+pip install -r requirements.txt
+```
 
-The build is minified and the filenames include the hashes.\
-Your app is ready to be deployed!
+### 2. Frontend
 
-See the section about [deployment](https://facebook.github.io/create-react-app/docs/deployment) for more information.
+```bash
+npm install
+```
 
-### `npm run eject`
+## 🚀 Utilisation
 
-**Note: this is a one-way operation. Once you `eject`, you can't go back!**
+### 1. Démarrer le backend
 
-If you aren't satisfied with the build tool and configuration choices, you can `eject` at any time. This command will remove the single build dependency from your project.
+```bash
+cd backend
+.\venv\Scripts\Activate.ps1
+python app.py
+```
 
-Instead, it will copy all the configuration files and the transitive dependencies (webpack, Babel, ESLint, etc) right into your project so you have full control over them. All of the commands except `eject` will still work, but they will point to the copied scripts so you can tweak them. At this point you're on your own.
+Le serveur démarre sur `http://localhost:5000`
 
-You don't have to ever use `eject`. The curated feature set is suitable for small and middle deployments, and you shouldn't feel obligated to use this feature. However we understand that this tool wouldn't be useful if you couldn't customize it when you are ready for it.
+### 2. Démarrer le frontend
 
-## Learn More
+```bash
+npm start
+```
 
-You can learn more in the [Create React App documentation](https://facebook.github.io/create-react-app/docs/getting-started).
+L'application s'ouvre sur `http://localhost:3000`
 
-To learn React, check out the [React documentation](https://reactjs.org/).
+## 📊 Fonctionnalités
 
-### Code Splitting
+### 1. Upload de Dataset
+- Support du format **Sentiment140** (Kaggle)
+- Format personnalisé avec colonnes `text` et `sentiment`
+- Chargement depuis Reddit (optionnel)
+- Suppression de datasets
 
-This section has moved here: [https://facebook.github.io/create-react-app/docs/code-splitting](https://facebook.github.io/create-react-app/docs/code-splitting)
+### 2. Pipeline de Prétraitement NLP
+- **Nettoyage** : Suppression URLs, mentions, caractères spéciaux
+- **Tokenisation** : Découpage en mots
+- **Stopwords** : Suppression des mots vides
+- **Lemmatisation** : Réduction à la forme canonique
+- **TF-IDF** : Vectorisation pour ML
+- Visualisation interactive avec statistiques
 
-### Analyzing the Bundle Size
+### 3. Entraînement de Modèles
+- **Logistic Regression** : Rapide et interprétable
+- **Naive Bayes** : Efficace pour la classification de texte
+- **SVM** : Puissant pour les patterns complexes
+- Gestion des classes déséquilibrées
+- Suppression de modèles
 
-This section has moved here: [https://facebook.github.io/create-react-app/docs/analyzing-the-bundle-size](https://facebook.github.io/create-react-app/docs/analyzing-the-bundle-size)
+### 4. Évaluation
+- Métriques : Accuracy, Precision, Recall, F1-Score
+- Visualisation des résultats d'entraînement
 
-### Making a Progressive Web App
+### 5. Prédiction
+- Prédiction en temps réel
+- Probabilités par classe
+- Visualisation des résultats avec barres de progression
+- Affichage du texte préprocessé
 
-This section has moved here: [https://facebook.github.io/create-react-app/docs/making-a-progressive-web-app](https://facebook.github.io/create-react-app/docs/making-a-progressive-web-app)
+## 📁 Structure du Projet
 
-### Advanced Configuration
+```
+feelscope-dashboard/
+├── backend/
+│   ├── app.py                 # API Flask (routes Data Mining)
+│   ├── nlp_preprocessing.py  # Module de prétraitement NLP
+│   ├── ml_models.py          # Classes des modèles ML
+│   ├── db_fallback.py        # Base de données SQLite
+│   └── requirements.txt      # Dépendances Python
+├── src/
+│   ├── pages/
+│   │   ├── Datasets.jsx      # Gestion des datasets
+│   │   ├── Preprocessing.jsx  # Visualisation preprocessing
+│   │   ├── ModelTraining.jsx  # Entraînement des modèles
+│   │   └── Prediction.jsx    # Prédiction de sentiment
+│   └── Components/
+│       ├── Sidebar.jsx        # Navigation
+│       └── Topbar.jsx         # Barre supérieure
+└── README.md
+```
 
-This section has moved here: [https://facebook.github.io/create-react-app/docs/advanced-configuration](https://facebook.github.io/create-react-app/docs/advanced-configuration)
+## 🔬 Techniques de Prétraitement Implémentées
 
-### Deployment
+1. **Nettoyage du texte**
+   - Suppression URLs (`http://`, `https://`, `www.`)
+   - Suppression mentions (`@user`)
+   - Traitement hashtags (garder le mot)
+   - Suppression caractères spéciaux
+   - Normalisation espaces
 
-This section has moved here: [https://facebook.github.io/create-react-app/docs/deployment](https://facebook.github.io/create-react-app/docs/deployment)
+2. **Tokenisation**
+   - Découpage en tokens avec NLTK
 
-### `npm run build` fails to minify
+3. **Suppression stopwords**
+   - Liste anglaise de NLTK
 
-This section has moved here: [https://facebook.github.io/create-react-app/docs/troubleshooting#npm-run-build-fails-to-minify](https://facebook.github.io/create-react-app/docs/troubleshooting#npm-run-build-fails-to-minify)
+4. **Lemmatisation**
+   - Réduction à la forme canonique (WordNet)
+
+5. **Vectorisation TF-IDF**
+   - Max features: 5000
+   - N-grams: (1, 2)
+   - Min/Max document frequency
+
+## 🤖 Modèles ML
+
+### Logistic Regression
+- **Avantages** : Rapide, interprétable, bon pour les grandes datasets
+- **Utilisation** : Classification binaire/multi-classe
+
+### Naive Bayes
+- **Avantages** : Efficace pour le texte, rapide, bon avec peu de données
+- **Utilisation** : Classification probabiliste
+
+### Support Vector Machine (SVM)
+- **Avantages** : Puissant, bon pour patterns complexes
+- **Utilisation** : Classification avec kernel linéaire
+
+## 📈 Métriques d'Évaluation
+
+- **Accuracy** : Précision globale
+- **Precision** : Précision par classe
+- **Recall** : Rappel par classe
+- **F1-Score** : Moyenne harmonique de precision et recall
+
+## 🗄️ Base de Données
+
+**SQLite** : Base de données locale (`feelscope.db`)
+- Tables : `datasets`, `dataset_data`, `models`
+- Pas de configuration nécessaire
+- Données stockées localement
+
+## 📝 Format de Dataset
+
+### Sentiment140 (Kaggle)
+Format : 6 colonnes sans en-têtes
+```
+polarity,id,date,query,user,text
+0,1467810369,Mon Apr 06 22:19:45 PDT 2009,NO_QUERY,scotthamilton,...
+```
+
+Mapping :
+- `0` → `negative`
+- `2` → `neutral`
+- `4` → `positive`
+
+### Format Personnalisé
+CSV avec colonnes :
+- `text` : Le texte à analyser
+- `sentiment` : `positive`, `negative`, ou `neutral`
+
+## 🎨 Interface Utilisateur
+
+- **Design moderne** : Dégradés, ombres, animations
+- **Mode sombre** : Support complet du thème sombre
+- **Responsive** : Adapté à tous les écrans
+- **Interactif** : Animations au survol, transitions fluides
+
+## 🎓 Justification des Choix
+
+### Prétraitement
+- **NLTK** : Bibliothèque standard pour NLP
+- **TF-IDF** : Efficace pour la classification de texte, capture l'importance des mots
+
+### Modèles ML
+- **scikit-learn** : Bibliothèque standard, bien documentée
+- **Choix des modèles** : Couvrent différents paradigmes (linéaire, probabiliste, kernel)
+
+### Base de données
+- **SQLite** : Simple, pas de configuration, parfait pour un projet académique
+
+## 📚 Références
+
+- Sentiment140 Dataset : https://www.kaggle.com/datasets/kazanova/sentiment140
+- NLTK Documentation : https://www.nltk.org/
+- scikit-learn Documentation : https://scikit-learn.org/
+
+## 👤 Auteur
+
+Projet de Data Mining - Analyse de Sentiment
