@@ -217,6 +217,6 @@ CSV avec colonnes :
 - NLTK Documentation : https://www.nltk.org/
 - scikit-learn Documentation : https://scikit-learn.org/
 
-## 👤 Auteur
+## 👤 EL JEBBARI Nada
 
 Projet de Data Mining - Analyse de Sentiment
